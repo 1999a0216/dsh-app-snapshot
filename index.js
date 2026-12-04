@@ -443,7 +443,7 @@ export function createSnapshotTool(controller, _attachments) {
       if (args.action === 'clear') return controller.clear();
       if (args.action === 'configure') return controller.configure(object(args.settings, 'settings'), exec.signal);
       if (args.action !== 'capture') fail('INVALID_ARGUMENT', 'Unknown application snapshot action.');
-      const snapshot = await controller.capture(exec.signal);
+      const snapshot = await controller.capture(exec.signal, 'front');
       exec.signal?.throwIfAborted();
       return { captured: true, queuedForDraft: true, id: snapshot.id };
     },

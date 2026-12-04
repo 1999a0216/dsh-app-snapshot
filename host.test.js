@@ -260,6 +260,7 @@ test('tool stages captures for the composer and never sends or returns image con
     assert.equal(serialized.includes(secret), false);
   }
   assert.deepEqual(daemon.requests.map((request) => request.action), ['configure', 'capture']);
+  assert.equal(daemon.requests.at(-1).mode, 'front');
   // Only the owner UI's latest endpoint can read the captured bytes for an unsent composer draft.
   assert.equal(controller.latest().snapshot.imageBase64, image().imageBase64);
   assert.match(tool.description, /current DSH composer/);
