@@ -1,0 +1,71 @@
+{
+  "name": "@local/dsh-app-snapshot",
+  "version": "2.0.0",
+  "description": "Shortcut-first macOS window snapshots for DeepSeek Harness: capture the front window, pick from a window list, or grab the window under the pointer, then annotate and attach.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./runtime": "./host.js",
+    "./runtime/locale/*.json": "./locale/*.json",
+    "./runtime/icon": "./icon.svg",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "host.js",
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "native/AppSnapshot",
+    "native/Native.swift",
+    "native/README.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test host.test.js client.test.js",
+    "check": "node --check host.js && node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1999a0216/dsh-app-snapshot.git"
+  },
+  "homepage": "https://github.com/1999a0216/dsh-app-snapshot#readme",
+  "bugs": {
+    "url": "https://github.com/1999a0216/dsh-app-snapshot/issues"
+  },
+  "author": {
+    "name": "lishengrui"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "macos",
+    "screenshot",
+    "snapshot"
+  ]
+}

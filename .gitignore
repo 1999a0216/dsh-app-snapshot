@@ -1,0 +1,7 @@
+.DS_Store
+.state/
+node_modules/
+*.log
+
+# Local review artifacts
+prototypes/

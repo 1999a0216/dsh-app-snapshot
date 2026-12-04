@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "App Snapshot",
+    "description": "Capture a macOS window with a shortcut and attach it to the current input. Capture the front window, pick from a window list, or grab the window under the pointer. Optional annotation; no text processing or automatic sending."
+  }
+}

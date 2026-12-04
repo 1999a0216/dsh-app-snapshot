@@ -1,0 +1,7 @@
+# The Loader row MUST use the bare package specifier. DSH composes a browser
+# (`dsh.client`) row only for entries whose name is an exact package root; a
+# subpath such as `@local/dsh-app-snapshot/runtime` is skipped, so the input-box
+# receiver, the shutter overlay, and the settings page never load.
+- insert:
+    - id: local-app-snapshot
+      name: '@local/dsh-app-snapshot'
