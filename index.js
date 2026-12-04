@@ -107,6 +107,7 @@ export function createSnapshotController(options = {}) {
   let historyBytes = 0;
   let pickerRequestedAt = 0;
   let lastError = null;
+  let lastErrorAt = 0;
   let delivery = null;
   let sequence = 0;
   let mutation = Promise.resolve();
@@ -157,6 +158,7 @@ export function createSnapshotController(options = {}) {
       }
     }
     lastError = null;
+    lastErrorAt = 0;
     return snapshot;
   };
   const settle = (id, error, value) => {
@@ -177,7 +179,7 @@ export function createSnapshotController(options = {}) {
       if (message.event === 'ready') ready = true;
       else if (message.event === 'capture') remember(message.value);
       else if (message.event === 'picker') pickerRequestedAt = Date.now();
-      else if (message.event === 'error') note(message.value ?? message.error);
+      else if (message.event === 'error') { note(message.value ?? message.error); lastErrorAt = Date.now(); }
       else fail('NATIVE_PROTOCOL', 'Native helper emitted an unknown event.');
       return;
     }
@@ -255,7 +257,7 @@ export function createSnapshotController(options = {}) {
     if (input.afterId !== undefined && (typeof input.afterId !== 'string' || input.afterId.length > 200)) fail('INVALID_ARGUMENT', 'afterId must be a snapshot id.');
     expire();
     const entry = pendingSnapshots.find((item) => item.snapshot.id !== input.afterId);
-    return { snapshot: entry?.snapshot ?? null, expiresAt: entry?.expiresAt ?? null, pickerRequestedAt };
+    return { snapshot: entry?.snapshot ?? null, expiresAt: entry?.expiresAt ?? null, pickerRequestedAt, lastError, lastErrorAt };
   };
   const consume = (id) => {
     if (typeof id !== 'string' || id.length < 1 || id.length > 200) fail('INVALID_ARGUMENT', 'id must be a snapshot id.');

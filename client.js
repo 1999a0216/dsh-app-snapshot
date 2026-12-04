@@ -152,6 +152,7 @@ window.__ModuleLoader__.load({
       let polling = false;
       let pollingSince = 0;
       let ticks = 0;
+      let lastErrorAt = 0;
       let flightSequence = 0;
       let activeFlight = null;
       let lastPickerAt = 0;
@@ -170,6 +171,11 @@ window.__ModuleLoader__.load({
       const fail = (failure) => update({ error: String(failure?.message || failure), busy: false });
       const toast = (notice) => { update({ notice }); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => update({ notice: '' }), 2600); };
       const remember = (id) => { processed.add(id); if (processed.size > 80) processed.delete(processed.values().next().value); };
+      const maybeError = (value) => {
+        if (!value?.lastErrorAt || value.lastErrorAt === lastErrorAt) return;
+        lastErrorAt = value.lastErrorAt;
+        toast(value.lastError?.message || copy().captureFailed);
+      };
       const maybePicker = (value) => {
         if (!value?.pickerRequestedAt || value.pickerRequestedAt === lastPickerAt) return;
         lastPickerAt = value.pickerRequestedAt;
@@ -222,6 +228,7 @@ window.__ModuleLoader__.load({
           const latest = await call('latest');
           if (disposed) return;
           maybePicker(latest);
+          maybeError(latest);
           if (latest.snapshot && !processed.has(latest.snapshot.id)) handleIncoming(latest.snapshot);
           ticks += 1;
           if (ticks % 32 === 0) await refresh();

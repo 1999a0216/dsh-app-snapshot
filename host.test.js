@@ -109,7 +109,7 @@ test('latest uses afterId and TTL, accepts hotkey events, and clear releases sna
   assert.equal(controller.latest({ afterId: 'hotkey-1' }).snapshot, null);
   assert.equal(controller.latest().expiresAt, 301_000);
   clock = 301_000;
-  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0 });
+  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0, lastError: null, lastErrorAt: 0 });
   assert.equal(callbacks.size, 0);
   daemon.send({ event: 'capture', value: image('hotkey-2') });
   assert.deepEqual(controller.clear(), { cleared: true });
@@ -126,7 +126,7 @@ test('consume only matching snapshot leaves newer intact', async (t) => {
   assert.equal(controller.latest().snapshot.id, 'newer');
   assert.equal(controller.latest().expiresAt, expiresAt);
   assert.deepEqual(controller.consume('newer'), { consumed: true });
-  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0 });
+  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0, lastError: null, lastErrorAt: 0 });
   assert.deepEqual(controller.consume('newer'), { consumed: false });
   for (const id of [undefined, null, '', 42, 'x'.repeat(201)]) {
     assert.throws(() => controller.consume(id), { code: 'INVALID_ARGUMENT' });
@@ -232,7 +232,7 @@ test('abort and shutdown reject requests and terminate one owned daemon', async 
   const rejected = assert.rejects(second, { code: 'CLOSED' });
   await controller.close(); await rejected;
   assert.deepEqual(daemon.kills, ['SIGTERM']);
-  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0 });
+  assert.deepEqual(controller.latest(), { snapshot: null, expiresAt: null, pickerRequestedAt: 0, lastError: null, lastErrorAt: 0 });
   await assert.rejects(controller.capture(), { code: 'CLOSED' });
 });
 
