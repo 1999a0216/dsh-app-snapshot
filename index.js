@@ -17,6 +17,7 @@ const MAX_LINE_BYTES = Math.ceil(MAX_IMAGE_BYTES / 3) * 4 + 512 * 1024;
 const MAX_TEXT = 100_000;
 const MEDIA_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
 const MAX_HISTORY = 20;
+const MAX_PENDING = 8;
 const MAX_HISTORY_BYTES = 120 * 1024 * 1024;
 const MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024;
 
@@ -150,7 +151,7 @@ export function createSnapshotController(options = {}) {
       pendingSnapshots.push(entry);
       // A burst of hotkey captures must not grow without bound while the
       // composer is hidden; keep the newest pending images only.
-      while (pendingSnapshots.length > MAX_HISTORY) {
+      while (pendingSnapshots.length > MAX_PENDING) {
         const dropped = pendingSnapshots[0];
         dropPending(dropped);
       }
